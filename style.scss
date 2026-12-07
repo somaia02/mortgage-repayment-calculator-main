@@ -129,19 +129,21 @@ label{
 input[type="text"]{
     padding:0 0.5em 0 0.5em;
 }
-input[type="radio"] + label:hover{
+label:has(input[type=radio]):hover{
     cursor: pointer;
 }
 input[type="radio"]{
-    display: none;
+    opacity: 0;
+    position: absolute;
 }
-input[type="radio"]:checked + label{
-    background-color: var(--Lime-fade);
-    border-color: var(--Lime);
+label:has(input[type=radio]:checked) {
+  background-color: var(--Lime-fade);
+  border-color: var(--Lime);
 }
-input[type="radio"]:checked + label::before{
-    background-color: var(--Lime);
-    border-color: var(--White);
+
+label:has(input[type=radio]:checked)::before {
+  background-color: var(--Lime);
+  border-color: var(--White);
 }
 .mortgageType label{
     height: 2rem;
